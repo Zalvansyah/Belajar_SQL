@@ -1,0 +1,97 @@
+﻿TUGAS DATABASE 1
+Zacky Alvansyah
+
+
+1. Membuat tabel Kartu
+create table kartu (
+    id int not null auto_increment primary key,
+    kode varchar(6),
+    nama varchar(45),
+    diskon double,
+    iuran double
+);
+
+
+2. Membuat tabel Pelanggan
+create table pelanggan (
+    id int not null auto_increment primary key,
+    kode varchar(10),
+    nama varchar(45),
+    jk char(1),
+    tmp_lahir varchar(30),
+    tgl_lahir date,
+    email varchar(45),
+    kartu_id int not null references kartu(id)
+);
+
+
+3. Membuat tabel Pesanan
+create table pesanan (
+    id int not null auto_increment primary key,
+    tanggal date,
+    total double,
+    pelanggan_id int not null references pelanggan(id)
+);
+
+
+4. Membuat tabel Pembayaran
+create table pembayaran (
+    id int not null auto_increment primary key,
+    nokuitansi varchar(10) unique,
+    tanggal date,
+    jumlah double,
+    ke int,
+    pesanan_id int not null references pesanan(id)
+);
+
+
+5. Membuat tabel Jenis_produk
+create table jenis_produk (
+    id int not null auto_increment primary key,
+    nama varchar(45)
+);
+
+
+6. Membuat tabel produk
+create table produk (
+    id int not null auto_increment primary key,
+    kode varchar(10),
+    nama varchar(45),
+    harga_beli double,
+    harga_jual double,
+    stok int,
+    min_stok int,
+    jenis_produk_id int not null references jenis_produk(id)
+);
+
+
+7. Membuat tabel Pesanan_items
+create table pesanan_items (
+    id int not null auto_increment primary key,
+    produk_id int not null references produk(id),
+    pesanan_id int not null references pesanan(id),
+    qty int,
+    harga double
+);
+
+
+8. Membuat tabel Vendor
+create table vendor (
+    id int not null auto_increment primary key,
+    nomor varchar(4),
+    nama varchar(40),
+    kota varchar(30),
+    kontak varchar(30)
+);
+
+
+9. Membuat tabel Pembelian
+create table pembelian (
+    id int not null auto_increment primary key,
+    tanggal varchar(45),   -- mengikuti ERD
+    nomor varchar(10),
+    produk_id int not null references produk(id),
+    jumlah int,
+    harga double,
+    vendor_id int not null references vendor(id)
+);
